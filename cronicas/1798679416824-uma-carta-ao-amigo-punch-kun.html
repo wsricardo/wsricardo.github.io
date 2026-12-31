@@ -38,25 +38,48 @@
 
 <body>
 
-    <!-- Header (Título 18px e menu com Matemática, Computação, Artes, Blog, Crônicas) -->
+    <!-- Header (Título 18px, menu de seções e seletor compacto de idioma) -->
     <header class="site-header">
         <div class="header-container">
-            <a href="../index.html" class="site-title">WSRicardo</a>
+            <a href="../index.html" class="site-title notranslate" translate="no">WSRicardo</a>
 
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="Alternar navegação" aria-expanded="false">
-                &#9776;
-            </button>
+            <div class="header-right">
+                <nav>
+                    <ul class="nav-links" id="nav-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../matematica.html">Matemática</a></li>
+                        <li><a href="../computacao.html">Computação</a></li>
+                        <li><a href="../artes.html">Artes</a></li>
+                        <li><a href="../blog.html">Blog</a></li>
+                        <li><a href="../cronicas.html" class="active">Crônicas</a></li>
+                    </ul>
+                </nav>
 
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="../matematica.html">Matemática</a></li>
-                    <li><a href="../computacao.html">Computação</a></li>
-                    <li><a href="../artes.html">Artes</a></li>
-                    <li><a href="../blog.html">Blog</a></li>
-                    <li><a href="../cronicas.html" class="active">Crônicas</a></li>
-                </ul>
-            </nav>
+                <div class="header-controls">
+                    <div class="translate-wrapper notranslate" translate="no">
+                        <button type="button" class="translate-btn" id="translate-toggle" aria-label="Traduzir página" aria-expanded="false" aria-controls="translate-menu" title="Traduzir página">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span class="translate-lang-badge" id="translate-lang-badge" hidden></span>
+                        </button>
+                        <div class="translate-menu" id="translate-menu" role="menu" hidden>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="pt">Português (Original)</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="en">English</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="es">Español</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="fr">Français</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="de">Deutsch</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="it">Italiano</button>
+                        </div>
+                    </div>
+
+                    <button class="mobile-toggle" id="mobile-toggle" aria-label="Alternar navegação" aria-expanded="false">
+                        &#9776;
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -83,7 +106,7 @@
 
     <!-- Bloco de anúncio posicionado após título/capa para não empurrar o H1 -->
     
-        <section class="ad-slot-container">
+        <section class="ad-slot-container notranslate" translate="no">
             <span class="ad-slot-label">Publicidade</span>
             <!-- wsricardo-landscape-large -->
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9765187479679672"
@@ -103,11 +126,19 @@
 
     </div>
 
+    <!-- Convite discreto de apoio ao final da leitura -->
+    <aside class="support-cta" aria-label="Apoie o site">
+        <div class="support-cta-text">
+            <h3>Gostou desta leitura?</h3>
+            <p>Se este conteúdo foi útil ou inspirador, considere apoiar a continuidade do WSRicardo.</p>
+        </div>
+        <a href="../apoie.html" class="support-cta-btn">Apoiar o projeto</a>
+    </aside>
 
 </article>
 
         
-        <section class="ad-slot-container">
+        <section class="ad-slot-container notranslate" translate="no">
             <span class="ad-slot-label">Publicidade</span>
             <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed"
                 data-ad-client="ca-pub-9765187479679672" data-ad-slot="6357569839"></ins>
@@ -145,6 +176,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- Container oculto do Google Translate (carregado sob demanda) -->
+    <div id="google_translate_element" class="notranslate" aria-hidden="true" hidden></div>
 
     <!-- Scripts -->
     <script src="../js/main-v3.js"></script>

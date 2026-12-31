@@ -9,10 +9,10 @@
     --bg-dark: #121212;
     --bg-surface: #1e1e1e;
     --bg-surface-elevated: #2c2c2c;
-    
+
     --text-primary: #e0e0e0;
     --text-secondary: #a0a0a0;
-    
+
     /* Acentos Dourados/Sépia baseados em Da Vinci */
     --accent-gold: #d4af37;
     --accent-gold-hover: #b5952f;
@@ -22,7 +22,7 @@
     /* Tipografia Clássica e Moderna */
     --font-heading: 'EB Garamond', serif;
     --font-body: 'Outfit', sans-serif;
-    
+
     /* Espaçamento e Borda */
     --radius-soft: 8px;
     --transition-fast: 0.2s ease-in-out;
@@ -40,14 +40,19 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     /* Textura de ruído (parchment) sutil e gradientes radiais dourados */
-    background-image: 
+    background-image:
         radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.05), transparent 40%),
         radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.04), transparent 50%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
     background-attachment: fixed;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-heading);
     color: var(--accent-parchment);
     font-weight: 400;
@@ -133,7 +138,8 @@ a:hover {
     transition: width var(--transition-fast);
 }
 
-.main-nav a:hover::after, .main-nav a.active::after {
+.main-nav a:hover::after,
+.main-nav a.active::after {
     width: 100%;
 }
 
@@ -189,6 +195,12 @@ a:hover {
 .card p {
     color: var(--text-secondary);
     margin-bottom: 20px;
+}
+
+.card-apoie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Botões */
@@ -276,7 +288,8 @@ a:hover {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease, filter 0.5s ease;
-    filter: sepia(0.3) brightness(0.85) contrast(1.1); /* Efeito Manuscrito Antigo */
+    filter: sepia(0.3) brightness(0.85) contrast(1.1);
+    /* Efeito Manuscrito Antigo */
 }
 
 .gallery-item:hover img {
@@ -382,18 +395,103 @@ a:hover {
 /* ==========================================================================
    Cyber Carousel (Nostalgic Classic + Hi-Tech Cyber)
    ========================================================================== */
-.cyber-carousel-section { margin: 60px auto; padding: 40px 0; background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(18, 18, 18, 0.9)); border-top: 1px solid rgba(0, 255, 255, 0.3); border-bottom: 1px solid rgba(0, 255, 255, 0.3); overflow: hidden; position: relative; box-shadow: 0 0 20px rgba(0, 255, 255, 0.05); }
-.cyber-carousel-section h2 { text-align: center; color: var(--accent-gold); text-shadow: 0 0 8px rgba(212, 175, 55, 0.4), 0 0 2px rgba(0, 255, 255, 0.5); margin-bottom: 30px; font-family: var(--font-heading); }
-.cyber-carousel-track { display: flex; gap: 30px; animation: scrollTrack 30s linear infinite; width: max-content; }
-.cyber-carousel-track:hover { animation-play-state: paused; }
-.cyber-card { background-color: #1a1a1a; border: 1px solid var(--accent-sepia); border-radius: var(--radius-soft); padding: 20px; width: 320px; flex-shrink: 0; transition: all var(--transition-fast); position: relative; box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8); }
-.cyber-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent); opacity: 0; transition: opacity var(--transition-fast); }
-.cyber-card:hover { transform: translateY(-5px); border-color: rgba(0, 255, 255, 0.5); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 255, 255, 0.1); }
-.cyber-card:hover::before { opacity: 1; }
-.cyber-card-tag { display: inline-block; font-size: 0.75rem; text-transform: uppercase; color: #0ff; border: 1px solid rgba(0, 255, 255, 0.4); padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; letter-spacing: 1px; background: rgba(0, 255, 255, 0.05); }
-.cyber-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-.cyber-card p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 15px; }
-@keyframes scrollTrack { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 15px)); } }
+.cyber-carousel-section {
+    margin: 60px auto;
+    padding: 40px 0;
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(18, 18, 18, 0.9));
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+}
+
+.cyber-carousel-section h2 {
+    text-align: center;
+    color: var(--accent-gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4), 0 0 2px rgba(0, 255, 255, 0.5);
+    margin-bottom: 30px;
+    font-family: var(--font-heading);
+}
+
+.cyber-carousel-track {
+    display: flex;
+    gap: 30px;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+}
+
+.cyber-carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.cyber-card {
+    background-color: #1a1a1a;
+    border: 1px solid var(--accent-sepia);
+    border-radius: var(--radius-soft);
+    padding: 20px;
+    width: 320px;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.cyber-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.cyber-card:hover::before {
+    opacity: 1;
+}
+
+.cyber-card-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #0ff;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    background: rgba(0, 255, 255, 0.05);
+}
+
+.cyber-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.cyber-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+@keyframes scrollTrack {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-50% - 15px));
+    }
+}
 
 /* ==========================================================================
    Home Cover (16:9 Full Width) & Glass Hero
@@ -410,9 +508,11 @@ a:hover {
     align-items: center;
     justify-content: center;
 }
+
 .home-cover-img {
     position: absolute;
-    top: 0; left: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -438,13 +538,13 @@ a:hover {
     font-size: 3.5rem;
     color: var(--accent-gold);
     margin-bottom: 1.5rem;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .hero-glass-card p {
     font-size: 1.3rem;
     color: var(--accent-parchment);
-    text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
 }
 
 /* ==========================================================================
@@ -453,11 +553,26 @@ a:hover {
 
 /* Telas Gigantes & Smart TVs (Min 1400px) */
 @media (min-width: 1400px) {
-    .container { max-width: 1500px; }
-    html { font-size: 110%; } /* Escala tipografia base */
-    .hero h1 { font-size: 4rem; }
-    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); }
-    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .container {
+        max-width: 1500px;
+    }
+
+    html {
+        font-size: 110%;
+    }
+
+    /* Escala tipografia base */
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
 }
 
 /* Hamburger Menu Icon (Padrão: Oculto) */
@@ -470,6 +585,7 @@ a:hover {
     cursor: pointer;
     z-index: 1000;
 }
+
 .hamburger-btn span {
     display: block;
     width: 100%;
@@ -482,31 +598,39 @@ a:hover {
 /* Mobile Menu Overlay Modal */
 .mobile-menu-overlay {
     position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background: rgba(18, 18, 18, 0.98);
     z-index: 9999;
     align-items: center;
     justify-content: center;
     backdrop-filter: blur(10px);
 }
+
 .mobile-menu-content {
     text-align: center;
     position: relative;
     width: 100%;
 }
+
 .mobile-menu-close {
     position: absolute;
-    top: -60px; right: 30px;
+    top: -60px;
+    right: 30px;
     font-size: 40px;
     color: var(--accent-gold);
     cursor: pointer;
     line-height: 1;
 }
+
 .mobile-nav {
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
+
 .mobile-nav a {
     font-size: 1.5rem;
     font-family: var(--font-heading);
@@ -517,41 +641,86 @@ a:hover {
 
 /* Mobile & Tablet (Max 768px) */
 @media (max-width: 768px) {
+
     /* Header & Nav */
-    .main-nav { display: none; /* Esconde menu padrão, mostra hamburguer */ }
-    .hamburger-btn { display: flex; }
-    
+    .main-nav {
+        display: none;
+        /* Esconde menu padrão, mostra hamburguer */
+    }
+
+    .hamburger-btn {
+        display: flex;
+    }
+
     /* Layouts */
-    .hero-glass-card h1 { font-size: 2.2rem; }
-    .hero-glass-card p { font-size: 1.1rem; }
-    .hero-glass-card { padding: 30px 20px; }
-    .home-cover-container { height: 60vh; }
-    .footer-content { flex-direction: column; text-align: center; }
-    
+    .hero-glass-card h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-glass-card p {
+        font-size: 1.1rem;
+    }
+
+    .hero-glass-card {
+        padding: 30px 20px;
+    }
+
+    .home-cover-container {
+        height: 60vh;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
     /* Grids e Carrossel */
-    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    .cyber-carousel-track { animation-duration: 20s; }
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .cyber-carousel-track {
+        animation-duration: 20s;
+    }
 }
 
 /* Dispositivos Ultra Pequenos / Smartwatch (Max 400px) */
 @media (max-width: 400px) {
-    .container { padding: 0 10px; }
-    
+    .container {
+        padding: 0 10px;
+    }
+
     /* Maximizar área útil reduzindo paddings */
-    .card { padding: 15px; }
-    .post-content { padding: 20px 15px; }
-    
+    .card {
+        padding: 15px;
+    }
+
+    .post-content {
+        padding: 20px 15px;
+    }
+
     /* Grades fluidas, forçando 1 coluna 100% largura */
-    .cards-grid, .gallery-grid { 
-        grid-template-columns: 1fr; 
+    .cards-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
         gap: 20px;
     }
-    
+
     /* Carrossel não pode vazar a tela */
-    .cyber-card { width: 85vw; padding: 15px; }
-    
-    .hero h1 { font-size: 1.8rem; }
-    .hero-glass-card { padding: 20px 10px; }
-    
-    .logo span { font-size: 1.2rem; }
+    .cyber-card {
+        width: 85vw;
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-glass-card {
+        padding: 20px 10px;
+    }
+
+    .logo span {
+        font-size: 1.2rem;
+    }
 }

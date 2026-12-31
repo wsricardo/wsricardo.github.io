@@ -38,25 +38,48 @@
 
 <body>
 
-    <!-- Header (Título 18px e menu com Matemática, Computação, Artes, Blog, Crônicas) -->
+    <!-- Header (Título 18px, menu de seções e seletor compacto de idioma) -->
     <header class="site-header">
         <div class="header-container">
-            <a href="./index.html" class="site-title">WSRicardo</a>
+            <a href="./index.html" class="site-title notranslate" translate="no">WSRicardo</a>
 
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="Alternar navegação" aria-expanded="false">
-                &#9776;
-            </button>
+            <div class="header-right">
+                <nav>
+                    <ul class="nav-links" id="nav-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./matematica.html">Matemática</a></li>
+                        <li><a href="./computacao.html">Computação</a></li>
+                        <li><a href="./artes.html">Artes</a></li>
+                        <li><a href="./blog.html">Blog</a></li>
+                        <li><a href="./cronicas.html">Crônicas</a></li>
+                    </ul>
+                </nav>
 
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="./index.html">Home</a></li>
-                    <li><a href="./matematica.html">Matemática</a></li>
-                    <li><a href="./computacao.html">Computação</a></li>
-                    <li><a href="./artes.html">Artes</a></li>
-                    <li><a href="./blog.html">Blog</a></li>
-                    <li><a href="./cronicas.html">Crônicas</a></li>
-                </ul>
-            </nav>
+                <div class="header-controls">
+                    <div class="translate-wrapper notranslate" translate="no">
+                        <button type="button" class="translate-btn" id="translate-toggle" aria-label="Traduzir página" aria-expanded="false" aria-controls="translate-menu" title="Traduzir página">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span class="translate-lang-badge" id="translate-lang-badge" hidden></span>
+                        </button>
+                        <div class="translate-menu" id="translate-menu" role="menu" hidden>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="pt">Português (Original)</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="en">English</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="es">Español</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="fr">Français</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="de">Deutsch</button>
+                            <button type="button" class="translate-option" role="menuitem" data-lang="it">Italiano</button>
+                        </div>
+                    </div>
+
+                    <button class="mobile-toggle" id="mobile-toggle" aria-label="Alternar navegação" aria-expanded="false">
+                        &#9776;
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -65,20 +88,91 @@
 <section class="container" style="margin-top: 60px; margin-bottom: 80px; text-align: center;">
     <h1>Apoie o Projeto</h1>
     <p style="color: var(--text-secondary); max-width: 600px; margin: 20px auto;">
-        Se você gosta dos conteúdos, cartuns, notas matemáticas e códigos criados aqui, considere fazer um apoio. 
+        Se você gosta dos conteúdos, cartuns, notas matemáticas e códigos criados aqui, considere fazer um apoio.
         Toda ajuda é bem-vinda para manter o servidor online e a criatividade fluindo!
     </p>
 
-    <div class="card" style="max-width: 500px; margin: 40px auto; padding: 40px; text-align: center; border-color: var(--accent-gold);">
+    <div class="card card-apoie"
+        style="max-width: 500px; margin: 40px auto; padding: 40px; text-align: center; border-color: var(--accent-gold);">
         <h2 style="color: var(--accent-gold); margin-bottom: 20px;">Apoie via PIX</h2>
-        
-        <img src="./imgs/pix-qrcode.png" alt="QR Code PIX WSRicardo" style="width: 250px; height: 250px; border-radius: 8px; margin-bottom: 20px; border: 2px solid var(--bg-surface-elevated); padding: 10px; background-color: white;">
-        
+
+        <img src="./imgs/pix-qrcode.png" alt="QR Code PIX WSRicardo"
+            style="width: 250px; height: 250px; border-radius: 8px; margin-bottom: 20px; border: 2px solid var(--bg-surface-elevated); padding: 10px; background-color: white;">
+
         <p style="margin-bottom: 10px; font-weight: bold;">Chave PIX (E-mail):</p>
-        <div style="background-color: var(--bg-dark); padding: 15px; border-radius: var(--radius-soft); border: 1px dashed var(--accent-gold); display: inline-block; font-size: 1.2rem; letter-spacing: 1px;">
-            <code style="color: var(--accent-parchment);">wsricardo13@gmail.com</code>
+        <div
+            style="background-color: var(--bg-dark); padding: 15px; border-radius: var(--radius-soft); border: 1px dashed var(--accent-gold); display: inline-block; font-size: 1.2rem; letter-spacing: 1px;">
+            <code id="pix-key-value" style="color: var(--accent-parchment);">wsricardo13@gmail.com</code>
         </div>
-        
+
+        <div class="pix-copy-area">
+            <button type="button" id="copy-pix-btn" class="pix-copy-btn" aria-label="Copiar chave PIX">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copiar chave PIX</span>
+            </button>
+            <p id="pix-copy-feedback" class="pix-copy-feedback" role="status" aria-live="polite" hidden>
+                Chave PIX copiada!
+            </p>
+        </div>
+
+        <script>
+            (function () {
+                const btn = document.getElementById('copy-pix-btn');
+                const keyEl = document.getElementById('pix-key-value');
+                const feedback = document.getElementById('pix-copy-feedback');
+                if (!btn || !keyEl || !feedback) return;
+
+                let hideTimer = null;
+
+                function showFeedback(message, isError) {
+                    feedback.textContent = message;
+                    feedback.classList.toggle('error', Boolean(isError));
+                    feedback.hidden = false;
+                    btn.classList.toggle('copied', !isError);
+
+                    clearTimeout(hideTimer);
+                    hideTimer = setTimeout(() => {
+                        feedback.hidden = true;
+                        btn.classList.remove('copied');
+                    }, 3500);
+                }
+
+                function fallbackCopy(text) {
+                    const temp = document.createElement('textarea');
+                    temp.value = text;
+                    temp.setAttribute('readonly', '');
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    return ok;
+                }
+
+                btn.addEventListener('click', async () => {
+                    const pixKey = keyEl.textContent.trim();
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(pixKey);
+                        } else if (!fallbackCopy(pixKey)) {
+                            throw new Error('Falha ao copiar');
+                        }
+                        showFeedback('Chave PIX copiada!', false);
+                    } catch (_err) {
+                        if (fallbackCopy(pixKey)) {
+                            showFeedback('Chave PIX copiada!', false);
+                        } else {
+                            showFeedback('Não foi possível copiar automaticamente. Selecione a chave acima.', true);
+                        }
+                    }
+                });
+            })();
+        </script>
+        <!--
         <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--bg-surface-elevated);">
             <h3 style="color: var(--accent-gold); margin-bottom: 15px;">Apoio Mensal Contínuo</h3>
             <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
@@ -86,13 +180,13 @@
             </p>
             <a href="https://apoia.se/wsricardo" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 12px 30px; font-size: 1rem;">Visitar Apoia.se</a>
         </div>
-        
+        -->
+
         <p style="margin-top: 40px; font-size: 0.9rem; color: var(--text-secondary);">
             Muito obrigado por incentivar a arte e a ciência independente!
         </p>
     </div>
 </section>
-
 
         
     </main>
@@ -125,6 +219,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- Container oculto do Google Translate (carregado sob demanda) -->
+    <div id="google_translate_element" class="notranslate" aria-hidden="true" hidden></div>
 
     <!-- Scripts -->
     <script src="./js/main-v3.js"></script>
