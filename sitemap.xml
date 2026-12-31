@@ -21,6 +21,10 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.wsricardo.com.br/cronicas.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.wsricardo.com.br/sobre.html</loc>
     <priority>0.7</priority>
   </url>
@@ -35,6 +39,11 @@
   <url>
     <loc>https://www.wsricardo.com.br/privacidade.html</loc>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.wsricardo.com.br/cronicas/1798679416824-uma-carta-ao-amigo-punch-kun.html</loc>
+    <priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.wsricardo.com.br/matematica/1781192084486-c-lculo-diferencial-e-integral.html</loc>

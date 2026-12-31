@@ -38,7 +38,7 @@
 
 <body>
 
-    <!-- Header (Título 18px e menu com Matemática, Computação, Artes, Blog) -->
+    <!-- Header (Título 18px e menu com Matemática, Computação, Artes, Blog, Crônicas) -->
     <header class="site-header">
         <div class="header-container">
             <a href="../index.html" class="site-title">WSRicardo</a>
@@ -53,26 +53,14 @@
                     <li><a href="../matematica.html">Matemática</a></li>
                     <li><a href="../computacao.html">Computação</a></li>
                     <li><a href="../artes.html">Artes</a></li>
-                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../blog.html" class="active">Blog</a></li>
+                    <li><a href="../cronicas.html">Crônicas</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="body-content">
-        <section class="ad-slot-container">
-            <span class="ad-slot-label">Publicidade</span>
-            <script async
-                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9765187479679672"
-                crossorigin="anonymous"></script>
-            <!-- wsricardo-landscape-large -->
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9765187479679672"
-                data-ad-slot="1597951769" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-
-        </section>
         <article class="post-card" style="border-bottom: none; padding-bottom: 0;">
     <div class="post-meta">
         <span class="post-category">Geral</span>
@@ -88,14 +76,26 @@
     <div class="post-tags" style="margin: 0.5rem 0 1.25rem 0;"><span style="display:inline-block; margin-right: 8px; font-size: 0.8rem; background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); color: var(--text-secondary);">#arte</span><span style="display:inline-block; margin-right: 8px; font-size: 0.8rem; background: var(--bg-subtle); border: 1px solid var(--border-color); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); color: var(--text-secondary);">#Da Vinci</span></div>
 
     <!-- Capa do Artigo se fornecida -->
-    <img src="../imgs/mona-lisa.webp" alt=" O Polímata Leonardo da Vinci" class="post-cover-image" loading="lazy">
+    <img src="../imgs/mona-lisa.webp" alt=" O Polímata Leonardo da Vinci" class="post-cover-image" decoding="async" fetchpriority="high">
 
     <!-- Vídeo incorporado se fornecido -->
     
 
+    <!-- Bloco de anúncio posicionado após título/capa para não empurrar o H1 -->
+    
+        <section class="ad-slot-container">
+            <span class="ad-slot-label">Publicidade</span>
+            <!-- wsricardo-landscape-large -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9765187479679672"
+                data-ad-slot="1597951769" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </section>
+
     <!-- Conteúdo principal do artigo -->
     <div class="post-body" style="margin-top: 2rem; line-height: 1.8;">
-        <p><img src="imgs/mona-lisa.webp" alt="Mona Lisa"></p>
+        <p><img src="../imgs/mona-lisa.webp" alt="Mona Lisa" loading="lazy" decoding="async"></p>
 <h1>História e trajetória</h1>
 <p>Leonardo di Ser Piero da Vinci nasceu em 15 de abril de 1452, na vila de Vinci, próxima a Florença, filho ilegítimo de um notário e de uma camponesa. Desde cedo, demonstrou habilidades artísticas, ingressando como aprendiz no ateliê de Andrea del Verrocchio, onde teve contato com pintura, escultura, engenharia e mecânica. Trabalhou para mecenas influentes, como Ludovico Sforza, em Milão, e mais tarde serviu em diferentes cidades italianas. Nos últimos anos de vida, foi convidado pelo rei Francisco I para viver na França, onde permaneceu até sua morte, em 2 de maio de 1519.</p>
 <h1>Obras e criações artísticas</h1>
@@ -113,11 +113,9 @@
 
 </article>
 
+        
         <section class="ad-slot-container">
             <span class="ad-slot-label">Publicidade</span>
-            <script async
-                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9765187479679672"
-                crossorigin="anonymous"></script>
             <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed"
                 data-ad-client="ca-pub-9765187479679672" data-ad-slot="6357569839"></ins>
             <script>

@@ -9,7 +9,7 @@ Especificações para design em uma versão mais simplificada dos modelos já de
     - Responsividade: Melhorias de responsividade para permitir o acesso confortável ao site a partir de dispositivos diversos ( smart tv, celular, tablets, smartwatchs)
 
 ## Layout
-    - header : contém o titulo "WSRicardo" tamanho 18 px; e menu de navegação com iténs "Home", "Matemática", "Computação", "Artes", "Blog" 
+    - header : contém o titulo "WSRicardo" tamanho 18 px; e menu de navegação com iténs "Home", "Matemática", "Computação", "Artes", "Blog", "Crônicas" 
     - body-content: corpo de conteúdo, centro vertical do layout contendo publicações e conteúdos do site
     - footer:  com links para blog antigo wsricardo.blogspot.com, e github.com/wsricardo
 
@@ -21,4 +21,5 @@ Pelican Python usado para atualizar os conteúdos da seções.  O gerenciamento 
         - Matemática
         - Computação
         - Artes
-        - Blog ( contendo textos em gerais, crônicas, notícias, )
+        - Blog ( contendo textos em gerais, ensaios, notícias )
+        - Crônicas ( contendo observações do cotidiano, narrativas breves e reflexões literárias )

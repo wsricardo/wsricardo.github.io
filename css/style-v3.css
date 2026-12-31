@@ -428,8 +428,8 @@ pre code {
 .ad-slot-container {
     margin: 3rem auto;
     padding: 1.25rem 0;
-    max-width: 100%;
-    width: 100%;
+    /*max-width: 100%;*/
+    width: auto;
     text-align: center;
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
