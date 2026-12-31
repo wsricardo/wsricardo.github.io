@@ -363,6 +363,49 @@ pre code {
     background-color: var(--bg-subtle);
 }
 
+.translate-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 0.25rem 0.4rem;
+}
+
+.translate-more-btn {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.translate-more-panel {
+    padding: 0.35rem 0.5rem 0.45rem;
+}
+
+.translate-more-panel[hidden] {
+    display: none;
+}
+
+.translate-all-placeholder {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.translate-more-panel select.goog-te-combo {
+    width: 100%;
+    padding: 0.42rem 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    outline: none;
+}
+
+.translate-more-panel select.goog-te-combo:focus {
+    border-color: var(--accent);
+}
+
 /* Proteção contra barra, popup e deslocamento do Google Translate */
 .goog-te-banner-frame,
 iframe.skiptranslate,

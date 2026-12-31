@@ -33,12 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const translateToggle = document.getElementById('translate-toggle');
     const translateMenu = document.getElementById('translate-menu');
     const translateBadge = document.getElementById('translate-lang-badge');
-    const translateOptions = document.querySelectorAll('.translate-option');
+    const translateOptions = document.querySelectorAll('.translate-option[data-lang]');
+    const translateMoreBtn = document.getElementById('translate-more-btn');
+    const translateMorePanel = document.getElementById('translate-more-panel');
+    const translatePlaceholder = document.getElementById('translate-all-placeholder');
 
     if (!translateToggle || !translateMenu) return;
 
     let gtLoaded = false;
     let pendingLang = null;
+    let comboMounted = false;
 
     function getActiveLang() {
         const match = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
@@ -65,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (translateBadge) {
             if (normalized !== 'pt') {
-                translateBadge.textContent = normalized.toUpperCase();
+                translateBadge.textContent = normalized.toUpperCase().slice(0, 5);
                 translateBadge.hidden = false;
             } else {
                 translateBadge.textContent = '';
@@ -77,6 +81,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeTranslateMenu() {
         translateMenu.hidden = true;
         translateToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function mountComboInPanel(attempts = 0) {
+        if (!translateMorePanel || comboMounted) return;
+        const combo = document.querySelector('.goog-te-combo');
+        if (!combo) {
+            if (attempts < 30) {
+                setTimeout(() => mountComboInPanel(attempts + 1), 150);
+            } else if (translatePlaceholder) {
+                translatePlaceholder.textContent = 'Não foi possível carregar os idiomas.';
+            }
+            return;
+        }
+        comboMounted = true;
+        if (translatePlaceholder) translatePlaceholder.hidden = true;
+        translateMorePanel.appendChild(combo);
+        combo.addEventListener('change', () => {
+            const selected = combo.value || 'pt';
+            updateLangUI(selected);
+            closeTranslateMenu();
+        });
     }
 
     function applyGoogleLang(lang, attempts = 0) {
@@ -102,10 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.google && window.google.translate) {
                 new window.google.translate.TranslateElement({
                     pageLanguage: 'pt',
-                    includedLanguages: 'en,es,fr,de,it',
                     autoDisplay: false
                 }, 'google_translate_element');
             }
+            mountComboInPanel();
             if (pendingLang) {
                 const target = pendingLang;
                 pendingLang = null;
@@ -127,6 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
         translateToggle.setAttribute('aria-expanded', String(!isOpen));
     });
 
+    translateMenu.addEventListener('click', (event) => {
+        event.stopPropagation();
+    });
+
     translateOptions.forEach((btn) => {
         btn.addEventListener('click', () => {
             const lang = btn.dataset.lang;
@@ -144,6 +173,17 @@ document.addEventListener('DOMContentLoaded', () => {
             loadGoogleTranslate(() => applyGoogleLang(lang));
         });
     });
+
+    if (translateMoreBtn && translateMorePanel) {
+        translateMoreBtn.addEventListener('click', () => {
+            const willOpen = translateMorePanel.hidden;
+            translateMorePanel.hidden = !willOpen;
+            translateMoreBtn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen) {
+                loadGoogleTranslate(() => mountComboInPanel());
+            }
+        });
+    }
 
     document.addEventListener('click', (event) => {
         if (!translateToggle.contains(event.target) && !translateMenu.contains(event.target)) {
